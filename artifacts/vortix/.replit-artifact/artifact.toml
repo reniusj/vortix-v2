@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Vortix"
+version = "1.0.0"
+id = "artifacts/vortix"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 20800
+
+[services.development]
+run = "pnpm --filter @workspace/vortix run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/vortix", "run", "build" ]
+publicDir = "artifacts/vortix/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "20800"
+BASE_PATH = "/"
